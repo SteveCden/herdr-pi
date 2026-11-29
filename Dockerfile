@@ -14,4 +14,4 @@ RUN curl -fsSL https://releases.herdr.dev/core/install.sh \
     | HC_INSTALL_DIR=/usr/local/bin sh
 
 EXPOSE 22
-CMD ["sh", "-c", "ssh-keygen -A && exec /usr/sbin/sshd -D -e"]
+CMD ["sh", "-c", "mkdir -p /run/sshd && ssh-keygen -A && exec /usr/sbin/sshd -D -e"]
