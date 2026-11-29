@@ -1,18 +1,16 @@
 version: '3.8'
 
 services:
-  herdr-core:
+  herdr:
     build: .
-    container_name: herdr-core
-    restart: always
+    restart: unless-stopped
     ports:
-      - "8126:8080"  # <--- THIS ALLOWS EXTERNAL ACCESS
+      - "2222:22"
     volumes:
-      - ./data:/home/herdr/data
-      - ~/.ssh:/home/herdr/.ssh:ro # <--- IMPORTANT: Gives the container your SSH keys
-    networks:
-      - herdr-net
+      - agent_home:/home/agent
+      - ssh_config:/etc/ssh
+      - ./authorized_keys:/home/agent/.ssh/authorized_keys:ro
 
-networks:
-  herdr-net:
-    driver: bridge
+volumes:
+  agent_home:
+  ssh_config:
