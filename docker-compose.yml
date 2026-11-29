@@ -1,0 +1,17 @@
+version: '1.0'
+
+services:
+  herdr-core:
+    build: .
+    container_name: herdr-core
+    restart: always
+    volumes:
+      # This is crucial! Map a local folder on your Pi to the container 
+      # so that your agent sessions/data persist.
+      - /home/pi/herdr_data:/home/herdr/data
+    networks:
+      - herdr-net
+
+networks:
+  herdr-net:
+    driver: bridge
