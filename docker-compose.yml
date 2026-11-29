@@ -6,7 +6,7 @@ services:
     container_name: herdr-core
     restart: always
     ports:
-      - "8080:8126"  # <--- THIS ALLOWS EXTERNAL ACCESS
+      - "8126:8080"  # <--- THIS ALLOWS EXTERNAL ACCESS
     volumes:
       - ./data:/home/herdr/data
       - ~/.ssh:/home/herdr/.ssh:ro # <--- IMPORTANT: Gives the container your SSH keys
